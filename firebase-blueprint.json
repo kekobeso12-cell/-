@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "subject": {
+      "title": "Subject",
+      "description": "A legal or Islamic subject category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "The name of the subject (e.g., Fiqh Shafi'i)." },
+        "description": { "type": "string", "description": "A short description of the subject." },
+        "icon": { "type": "string", "description": "Lucide icon name representation." },
+        "order": { "type": "number", "description": "Display order." }
+      },
+      "required": ["name", "order"]
+    },
+    "lecture": {
+      "title": "Lecture",
+      "description": "A lecture record containing video or audio information.",
+      "type": "object",
+      "properties": {
+        "subjectId": { "type": "string", "description": "Reference to the subject document ID." },
+        "title": { "type": "string", "description": "Title of the lecture." },
+        "description": { "type": "string", "description": "Topic details." },
+        "videoUrl": { "type": "string", "description": "Link to the video/audio stream." },
+        "fileUrl": { "type": "string", "description": "Link to downloadable material." },
+        "fileSize": { "type": "string", "description": "Size of the downloadable file" },
+        "type": { "type": "string", "enum": ["video", "file", "both"], "description": "Type of content" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of upload." },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "uploadedBy": { "type": "string", "description": "UID of the admin." }
+      },
+      "required": ["subjectId", "title", "videoUrl", "createdAt"]
+    },
+    "user_profile": {
+      "title": "User Profile",
+      "description": "Extended user information stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "student"] },
+        "displayName": { "type": "string" }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "subjects": {
+      "schema": "subject",
+      "description": "Top-level categories for materials."
+    },
+    "lectures": {
+      "schema": "lecture",
+      "description": "All available lectures across all subjects."
+    },
+    "users": {
+      "schema": "user_profile",
+      "description": "User roles and personalization."
+    }
+  }
+}
